@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <ImageView
+        android:id="@+id/image_apod"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_background"
+        android:alpha="0.9"/> <LinearLayout
+    android:id="@+id/layout_info_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_gravity="bottom"
+    android:paddingHorizontal="24dp"
+    android:paddingBottom="24dp"
+    android:paddingTop="8dp"
+    android:background="#D9000000"
+    android:animateLayoutChanges="true"> <ImageView
+    android:id="@+id/btn_toggle_info"
+    android:layout_width="40dp"
+    android:layout_height="30dp"
+    android:src="@android:drawable/arrow_down_float"
+    android:layout_gravity="center_horizontal"
+    android:scaleType="centerInside"
+    app:tint="#FFFFFF"
+    android:padding="4dp"
+    android:layout_marginBottom="4dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:id="@+id/text_apod_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="YYYY-MM-DD"
+                android:textColor="#00E5FF"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"/>
+
+            <Button
+                android:id="@+id/btn_change_date"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="📅 Ganti"
+                android:backgroundTint="#33FFFFFF"
+                android:textColor="@android:color/white"
+                android:textSize="10sp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_apod_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading Title..."
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-condensed"
+            android:layout_marginBottom="8dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layout_expandable_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="120dp">
+
+            <TextView
+                android:id="@+id/text_apod_explanation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loading data..."
+                android:textColor="#DDDDDD"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"/>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/btn_view_full"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Jelasin Dong! 🤖"
+                android:backgroundTint="@color/neon_purple"
+                android:textColor="@android:color/white"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress_bar_apod"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"/>
+
+</FrameLayout>
